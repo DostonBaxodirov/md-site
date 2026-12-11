@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0e1a;
+  --color-bg-2: #0d1222;
+  --color-surface: #111729;
+  --color-surface-2: #161d33;
+  --color-surface-3: #1c2440;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-2: rgba(255, 255, 255, 0.14);
+  --color-ink: #e8ecf4;
+  --color-ink-2: #a3adc2;
+  --color-ink-3: #6f7a91;
+
+  /* Kategorik palitra (qorong'i rejim, #111729 sirtida tekshirilgan) */
+  --color-s1: #338ced;
+  --color-s2: #e76624;
+  --color-s3: #00a888;
+  --color-s4: #d28e05;
+  --color-s5: #e24d8b;
+  --color-s7: #9887ef;
+
+  /* Holat ranglari — faqat ma'no uchun, belgi + matn bilan */
+  --color-good: #0aac23;
+  --color-warn: #fbb315;
+  --color-serious: #f18a59;
+  --color-crit: #dc3c3d;
+
+  --color-grid: #222a40;
+  --color-axis: #3a4258;
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fon: nozik panjara va yorug'lik dog'lari */
+.bg-quantum {
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(51, 140, 237, 0.13), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 20%, rgba(152, 135, 239, 0.1), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #8fc3ff 0%, #b9a9ff 45%, #5fe0c4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Uzun matn uchun tipografiya */
+.prose-uz {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--color-ink-2);
+}
+.prose-uz p {
+  margin: 0 0 1.1rem;
+}
+.prose-uz strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.prose-uz em {
+  color: var(--color-ink);
+}
+.prose-uz ul,
+.prose-uz ol {
+  margin: 0 0 1.2rem;
+  padding-left: 1.4rem;
+}
+.prose-uz ul {
+  list-style: none;
+  padding-left: 0;
+}
+.prose-uz ul > li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin: 0.45rem 0;
+}
+.prose-uz ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.75em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--color-s1);
+  box-shadow: 0 0 0 3px rgba(51, 140, 237, 0.18);
+}
+/* Karta/chip ko'rinishidagi ro'yxatlar: nuqta-belgisiz, utilitalar boshqaradi. */
+.prose-uz ul.bare > li {
+  padding-left: revert-layer;
+  margin: revert-layer;
+}
+.prose-uz ul.bare > li::before {
+  content: none;
+}
+.prose-uz ol {
+  list-style: decimal;
+}
+.prose-uz ol > li {
+  margin: 0.45rem 0;
+  padding-left: 0.3rem;
+}
+.prose-uz ol > li::marker {
+  color: var(--color-s1);
+  font-weight: 600;
+}
+.prose-uz a:not(.plain) {
+  color: #7db8ff;
+  text-decoration: underline;
+  text-decoration-color: rgba(125, 184, 255, 0.35);
+  text-underline-offset: 3px;
+}
+.prose-uz a:not(.plain):hover {
+  text-decoration-color: currentColor;
+}
+.prose-uz code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 0.1em 0.38em;
+  color: var(--color-ink);
+}
+.prose-uz sup {
+  font-size: 0.7em;
+}
+
+.cite {
+  font-size: 0.78em;
+  color: #7db8ff;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 1px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* KaTeX */
+.katex {
+  font-size: 1.08em;
+  color: var(--color-ink);
+}
+.katex-display {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Diapazon slayderi */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-s1) 0%,
+    var(--color-s1) var(--fill, 50%),
+    var(--color-surface-3) var(--fill, 50%),
+    var(--color-surface-3) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--color-s1);
+  box-shadow: 0 0 0 4px rgba(51, 140, 237, 0.2);
+  transition: transform 0.15s;
+}
+input[type="range"].slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--color-s1);
+}
+input[type="range"].slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(51, 140, 237, 0.45);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-3) transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+.animate-dash {
+  animation: dash-flow 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
